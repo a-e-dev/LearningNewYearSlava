@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071c22">
+  <meta name="description" content="Новогодний интерактивный урок и итоги года для Славы">
+  <title>Слава — Итоги года</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23071c22'/%3E%3Cpath d='M32 8l6 16 17 1-13 11 4 17-14-9-14 9 4-17L9 25l17-1z' fill='%23f7c95c'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="top-garland" id="top-garland" aria-hidden="true"></div>
+  <div class="snow" id="snow" aria-hidden="true"></div>
+  <div class="aurora aurora-one" aria-hidden="true"></div>
+  <div class="aurora aurora-two" aria-hidden="true"></div>
+
+  <header class="header">
+    <a class="brand" href="#top" aria-label="В начало">
+      <span class="brand-mark">S<span>•</span></span>
+      <span><b>SLAVA.EXE</b><small>итоги года</small></span>
+    </a>
+    <nav class="nav" aria-label="Основная навигация">
+      <a href="#gifts">Подарки</a>
+      <a href="#quest">Экспедиция</a>
+      <a href="#achievements">Достижения</a>
+    </nav>
+    <div class="header-actions">
+      <button class="sound-button icon-button" id="sound-toggle" aria-label="Включить звук" title="Звук">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Zm4 4c1.4 1.6 1.4 4.4 0 6m3-9c3.4 3.4 3.4 8.6 0 12"/></svg>
+      </button>
+      <button class="progress-pill" id="progress-button" aria-label="Показать прогресс">
+        <span class="progress-ring" id="progress-ring"><span id="progress-mini">0</span></span>
+        <span><small>Пройдено</small><b id="progress-label">0%</b></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero section-shell">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="live-dot"></span> Новогодний квест <span class="eyebrow-separator">/</span> спецвыпуск</div>
+        <h1>Слава, твой код стал<br><span>немного волшебством.</span></h1>
+        <p class="hero-description">Год строчек, открытий и побед над багами подошёл к финалу. Открой подарки, пройди экспедицию и зажги огни на своей ёлке.</p>
+        <div class="hero-buttons">
+          <a class="button button-primary" href="#quest">Начать экспедицию <span>↗</span></a>
+          <a class="button button-ghost" href="#gifts">Сначала подарки</a>
+        </div>
+        <div class="hero-note"><span class="note-line"></span> Здесь есть секреты. Их ровно десять.</div>
+      </div>
+
+      <div class="tree-scene" aria-label="Новогодняя ёлка">
+        <div class="winter-moon" aria-hidden="true"><span></span></div>
+        <div class="tree-sticker sticker-lessons"><small>За всё время</small><b>150+ уроков</b></div>
+        <div class="tree-sticker sticker-code"><small>Твой GitHub</small><b>6 проектов</b></div>
+        <div class="scene-label"><span>01</span> Ёлка ждёт волшебства</div>
+        <button class="tree-star" id="tree-star" aria-label="Звезда на ёлке">★</button>
+        <div class="tree-glow" aria-hidden="true"></div>
+        <svg class="tree" viewBox="0 0 440 500" role="img" aria-label="Ёлка с новогодней гирляндой">
+          <defs>
+            <linearGradient id="treeGradient" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#195c48"/><stop offset="1" stop-color="#082f2a"/></linearGradient>
+            <linearGradient id="trunkGradient"><stop stop-color="#8b5b36"/><stop offset="1" stop-color="#50311f"/></linearGradient>
+            <filter id="softGlow"><feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <ellipse cx="220" cy="470" rx="154" ry="18" fill="#020e13" opacity=".35"/>
+          <path d="M201 413h38v56h-38z" fill="url(#trunkGradient)"/>
+          <path d="M220 48 134 191h47L99 300h54L64 422h312l-89-122h54l-82-109h47Z" fill="url(#treeGradient)"/>
+          <path d="m220 48-86 143h47l-82 109h54l-89 122h156Z" fill="#237059" opacity=".34"/>
+          <g class="garland" fill="none" stroke="#d4ad52" stroke-width="3" opacity=".35">
+            <path d="M158 176q62 49 124 0"/><path d="M126 282q94 64 188 0"/><path d="M96 394q124 68 248 0"/>
+          </g>
+          <g class="tree-lights" filter="url(#softGlow)">
+            <g fill="#f7c95c"><circle cx="173" cy="188" r="5"/><circle cx="267" cy="188" r="5"/><circle cx="139" cy="296" r="6"/><circle cx="245" cy="310" r="5"/><circle cx="111" cy="409" r="6"/><circle cx="300" cy="412" r="6"/></g>
+            <g fill="#f26767"><circle cx="218" cy="196" r="5"/><circle cx="167" cy="309" r="5"/><circle cx="303" cy="296" r="6"/><circle cx="177" cy="421" r="5"/><circle cx="342" cy="409" r="5"/></g>
+            <g fill="#8be2d0"><circle cx="185" cy="164" r="4"/><circle cx="212" cy="302" r="6"/><circle cx="268" cy="398" r="5"/><circle cx="222" cy="429" r="6"/></g>
+            <g fill="#f7c95c"><circle cx="205" cy="148" r="4"/><circle cx="235" cy="164" r="4"/><circle cx="180" cy="270" r="5"/><circle cx="236" cy="270" r="4"/><circle cx="283" cy="282" r="5"/><circle cx="130" cy="385" r="5"/><circle cx="205" cy="390" r="5"/><circle cx="323" cy="395" r="5"/></g>
+            <g fill="#f26767"><circle cx="190" cy="214" r="4"/><circle cx="246" cy="224" r="5"/><circle cx="155" cy="274" r="4"/><circle cx="272" cy="335" r="5"/><circle cx="159" cy="347" r="5"/><circle cx="221" cy="360" r="4"/><circle cx="140" cy="424" r="5"/></g>
+            <g fill="#8be2d0"><circle cx="211" cy="232" r="4"/><circle cx="255" cy="252" r="4"/><circle cx="127" cy="318" r="5"/><circle cx="191" cy="337" r="4"/><circle cx="312" cy="318" r="5"/><circle cx="234" cy="407" r="4"/><circle cx="282" cy="432" r="5"/></g>
+          </g>
+          <g class="ornaments">
+            <circle cx="193" cy="246" r="10" fill="#ef5b5b"/><circle cx="258" cy="357" r="12" fill="#f2c45f"/>
+            <circle cx="145" cy="371" r="9" fill="#df6868"/><circle cx="224" cy="128" r="8" fill="#f2c45f"/>
+          </g>
+        </svg>
+        <button class="photo-secret" id="photo-secret" aria-label="Необычный шар на ёлке" title="Что это за шар?"></button>
+        <div class="tree-message" id="tree-message"><span class="tiny-bulb"></span> Гирлянда пока спит</div>
+        <div class="tree-presents" aria-hidden="true"><i class="present-one"></i><i class="present-two"></i><i class="present-three"></i></div>
+        <div class="snow-ground" aria-hidden="true"></div>
+      </div>
+
+      <div class="mission-bar">
+        <div class="mission-title"><span class="mission-icon">⌁</span><div><small>Твоя миссия</small><b>Собрать слово и найти секреты</b></div></div>
+        <div class="word-slots" id="word-slots" aria-label="Собранные буквы"></div>
+        <div class="mission-total"><span id="mission-percent">0%</span><small>до нового года</small></div>
+      </div>
+      <div class="year-ribbon" aria-label="Технологии и результаты года"><div><span>PYTHON</span><i>✦</i><span>SQL</span><i>✦</i><span>HTML & CSS</span><i>✦</i><span>JAVASCRIPT</span><i>✦</i><span>150+ УРОКОВ</span><i>✦</i><span>13 006 СТРОК</span><i>✦</i><span>6 ПРОЕКТОВ</span></div></div>
+    </section>
+
+    <section class="content-section section-shell" id="gifts">
+      <div class="section-heading">
+        <div><span class="section-kicker">Год в цифрах</span><h2>Подарки, которые<br>ты сам <em>создал</em></h2></div>
+        <p>Каждая коробка — часть твоего пути.<br>Открой их все, чтобы забрать воспоминания.</p>
+      </div>
+      <div class="gift-grid" id="gift-grid"></div>
+      <p class="data-note">По данным шести репозиториев <a href="https://github.com/pythonvv09" target="_blank" rel="noreferrer">github.com/pythonvv09 ↗</a></p>
+    </section>
+
+    <section class="content-section quest-section" id="quest">
+      <div class="section-shell">
+        <div class="section-heading quest-heading">
+          <div><span class="section-kicker">60% пути</span><h2>Большая новогодняя<br><em>экспедиция</em></h2></div>
+          <p>Шесть остановок. Тридцать заданий.<br>За каждую победу — одна буква.</p>
+        </div>
+        <div class="quest-map" id="quest-map"></div>
+        <div class="code-terminal" id="code-terminal">
+          <div class="terminal-top"><span><i></i><i></i><i></i></span><b>new_year_magic.py</b><small>финальный шаг</small></div>
+          <div class="terminal-body">
+            <div class="terminal-copy"><span class="code-comment"># Собери все буквы и запусти волшебство</span><h3>Есть код? Зажги ёлку.</h3><p id="code-hint">Пройди все шесть этапов, чтобы получить слово.</p></div>
+            <form class="code-form" id="code-form">
+              <label class="sr-only" for="magic-code">Секретное слово</label>
+              <input id="magic-code" name="code" placeholder="Введи слово" autocomplete="off" spellcheck="false" disabled>
+              <button class="button button-gold" type="submit" id="magic-submit" disabled>Запустить <span>↗</span></button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section section-shell" id="achievements">
+      <div class="section-heading">
+        <div><span class="section-kicker">Ещё 40% пути</span><h2>Для самых<br><em>внимательных</em></h2></div>
+        <div class="achievement-counter"><span id="achievement-count">0</span><small>/ 10 найдено</small></div>
+      </div>
+      <div class="achievement-grid" id="achievement-grid"></div>
+      <div class="secret-hint"><span class="hint-symbol">✦</span><p><b>Каждая карточка — маленькая загадка.</b><br>Читай между строк, исследуй страницу и собери все десять.</p></div>
+    </section>
+
+    <section class="finale section-shell" id="finale">
+      <div class="finale-card">
+        <div class="finale-content"><span class="section-kicker">Главный итог</span><h2>Год пройден.<br><span>Слава — молодец.</span></h2><p>Новый уровень разблокирован: ещё больше идей, проектов и кода впереди.</p><button class="button button-primary" id="finale-button">Забрать итог года <span>↗</span></button></div>
+        <div class="finale-badge" aria-hidden="true"><span>2025</span><small>LEVEL UP</small><b>SLAVA</b></div>
+      </div>
+      <footer><span>Сделано с кодом и новогодним настроением.</span><button id="year-secret" class="year-secret" aria-label="Просто год">2025</button><button class="reset-button" id="reset-button">Начать заново</button></footer>
+    </section>
+  </main>
+
+  <button class="snowflake-secret" id="snowflake-secret" aria-label="Поймай снежинку">✦</button>
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+  <div class="confetti" id="confetti" aria-hidden="true"></div>
+
+  <dialog class="modal" id="modal">
+    <button class="modal-close" id="modal-close" aria-label="Закрыть">×</button>
+    <div id="modal-content"></div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
