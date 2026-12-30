@@ -70,15 +70,11 @@ const achievements = [
   { id: 'finale', title: 'С Новым годом!', riddle: 'Последняя страница ждёт своего героя', hint: 'Когда останется один шаг, забери свой итог года.', icon: '10' }
 ];
 
-const defaultState = () => ({ completedStages: [], openedGifts: [], achievements: [], lightsOn: false, starClicks: 0, sound: true });
+const defaultState = () => ({ completedStages: [], openedGifts: [], achievements: [], lightsOn: false, starClicks: 0, sound: true, volume: .35 });
 let state = loadState();
 let currentQuiz = null;
 let typedBuffer = '';
 let audioContext = null;
-let musicTimer = null;
-let nextNoteTime = 0;
-let musicStep = 0;
-let musicBeat = 0;
 
 const $ = (selector) => document.querySelector(selector);
 const modal = $('#modal');
@@ -350,66 +346,25 @@ function confirmReset() {
   });
 }
 
-const melody = [
-  ['E4', 1], ['E4', 1], ['E4', 2], ['E4', 1], ['E4', 1], ['E4', 2],
-  ['E4', 1], ['G4', 1], ['C4', 1], ['D4', 1], ['E4', 4],
-  ['F4', 1], ['F4', 1], ['F4', 1], ['F4', 1], ['F4', 1], ['E4', 1],
-  ['E4', 1], ['E4', 1], ['E4', 1], ['D4', 1], ['D4', 1], ['E4', 1],
-  ['D4', 2], ['G4', 2], ['E4', 1], ['E4', 1], ['E4', 2], ['E4', 1],
-  ['E4', 1], ['E4', 2], ['E4', 1], ['G4', 1], ['C4', 1], ['D4', 1], ['E4', 4]
-];
-const noteFrequencies = { C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392, A4: 440 };
-const bassNotes = ['C3', 'C3', 'F3', 'G3'];
-const bassFrequencies = { C3: 130.81, F3: 174.61, G3: 196 };
+const backgroundMusic = $('#background-music');
+backgroundMusic.volume = state.volume;
 
 function ensureAudio() {
   audioContext ||= new (window.AudioContext || window.webkitAudioContext)();
   if (audioContext.state === 'suspended') audioContext.resume();
 }
 
-function musicNote(frequency, time, duration, volume, type = 'sine') {
-  const oscillator = audioContext.createOscillator();
-  const gain = audioContext.createGain();
-  oscillator.type = type;
-  oscillator.frequency.value = frequency;
-  gain.gain.setValueAtTime(0, time);
-  gain.gain.linearRampToValueAtTime(volume, time + .025);
-  gain.gain.exponentialRampToValueAtTime(.001, time + duration);
-  oscillator.connect(gain).connect(audioContext.destination);
-  oscillator.start(time);
-  oscillator.stop(time + duration + .03);
-}
-
-function scheduleMusic() {
-  if (!state.sound || !audioContext) return;
-  while (nextNoteTime < audioContext.currentTime + .8) {
-    const [note, beats] = melody[musicStep];
-    const duration = beats * .28;
-    musicNote(noteFrequencies[note], nextNoteTime, Math.min(duration * 1.4, .85), .025, 'sine');
-    musicNote(noteFrequencies[note] * 2, nextNoteTime, Math.min(duration, .4), .006, 'triangle');
-    if (musicBeat % 4 === 0) {
-      const bass = bassNotes[Math.floor(musicBeat / 8) % bassNotes.length];
-      musicNote(bassFrequencies[bass], nextNoteTime, .85, .018, 'triangle');
-    }
-    nextNoteTime += duration;
-    musicBeat += beats;
-    musicStep = (musicStep + 1) % melody.length;
-  }
-}
-
 function startMusic() {
-  if (!state.sound || musicTimer !== null || document.hidden) return;
+  if (!state.sound || document.hidden || !backgroundMusic.paused) return;
   try {
     ensureAudio();
-    nextNoteTime = audioContext.currentTime + .08;
-    scheduleMusic();
-    musicTimer = setInterval(scheduleMusic, 200);
+    backgroundMusic.volume = state.volume;
+    backgroundMusic.play().catch(() => {});
   } catch { /* Audio is optional. */ }
 }
 
 function stopMusic() {
-  clearInterval(musicTimer);
-  musicTimer = null;
+  backgroundMusic.pause();
 }
 
 function playTone(type) {
@@ -513,6 +468,14 @@ $('#year-secret').addEventListener('click', () => unlock('year'));
 $('#progress-button').addEventListener('click', showProgress);
 $('#finale-button').addEventListener('click', showFinale);
 $('#reset-button').addEventListener('click', confirmReset);
+$('#volume-slider').value = Math.round(state.volume * 100);
+$('#volume-value').textContent = `${Math.round(state.volume * 100)}%`;
+$('#volume-slider').addEventListener('input', event => {
+  state.volume = Number(event.target.value) / 100;
+  backgroundMusic.volume = state.volume;
+  $('#volume-value').textContent = `${event.target.value}%`;
+  saveState();
+});
 $('#sound-toggle').addEventListener('click', () => {
   state.sound = !state.sound;
   $('#sound-toggle').classList.toggle('enabled', state.sound);
