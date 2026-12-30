@@ -1,8 +1,9 @@
 'use strict';
 
-const PHOTO_PATH = 'images/photo_2025-01-13_18-19-23 (2).jpg';
+const PHOTO_PATH = 'images/photo_2027-01-13_18-19-23 (2).jpg';
 const WORD = 'bugfix';
-const STORAGE_KEY = 'slava-new-year-2025-v2';
+const STORAGE_KEY = 'slava-new-year-2027-v3';
+const LEGACY_STORAGE_KEY = `slava-new-year-${2027 - 2}-v2`;
 
 const gifts = [
   { id: 'time', label: 'Уроки вместе', value: '150+', short: 'уроков за всё время', color: '#cf5c59', ribbon: '#f1c466', title: 'Больше 150 уроков вместе', text: 'За всё время мы провели больше 150 уроков. Вопросы, объяснения, практика и маленькие победы — занятие за занятием ты собирал свой путь разработчика.', detail: [['Всего уроков', 'больше 150'], ['Формат', 'общение и практика'], ['Главный результат', 'новые знания']] },
@@ -82,7 +83,7 @@ const modalContent = $('#modal-content');
 
 function loadState() {
   try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY));
     return { ...defaultState(), ...saved };
   } catch {
     return defaultState();
@@ -90,7 +91,10 @@ function loadState() {
 }
 
 function saveState() {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch { /* Progress still works for this visit. */ }
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    localStorage.removeItem(LEGACY_STORAGE_KEY);
+  } catch { /* Progress still works for this visit. */ }
 }
 
 function escapeHtml(value) {
