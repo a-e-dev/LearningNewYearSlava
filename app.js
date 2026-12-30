@@ -327,7 +327,7 @@ function showFinale() {
 }
 
 function showCompletion() {
-  showModal(`<div class="completion-card"><span class="modal-kicker">Урок пройден на 100%</span><h2 class="modal-title">С Новым годом, Слава!</h2><p class="modal-text">Пусть в новом году будет меньше багов, больше смелых идей и всегда находится тот, кто поможет разобраться.</p><div class="finale-badge"><span>2025</span><small>100% COMPLETE</small><b>SLAVA</b></div><p class="modal-text"><b>Ты прошёл экспедицию, нашёл все секреты<br>и официально повысил свой уровень.</b></p><div class="modal-footer"><button class="button button-gold" data-finish>Ура! <span>↗</span></button></div></div>`);
+  showModal(`<div class="completion-card"><span class="modal-kicker">Урок пройден на 100%</span><h2 class="modal-title">С Новым годом, Слава!</h2><p class="modal-text">Пусть в новом году будет меньше багов, больше смелых идей и всегда находится тот, кто поможет разобраться.</p><div class="finale-badge"><span>2027</span><small>100% COMPLETE</small><b>SLAVA</b></div><p class="modal-text"><b>Ты прошёл экспедицию, нашёл все секреты<br>и официально повысил свой уровень.</b></p><div class="modal-footer"><button class="button button-gold" data-finish>Ура! <span>↗</span></button></div></div>`);
   $('[data-finish]').addEventListener('click', closeModal);
 }
 
